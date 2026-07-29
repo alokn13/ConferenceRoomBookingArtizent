@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+.coverage
+htmlcov/
+venv/
+.env
+db/bookings.db
+.DS_Store
+.claude/settings.local.json
