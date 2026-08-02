@@ -4,7 +4,7 @@ import os
 
 db = SQLAlchemy()
 
-def create_app():
+def create_app(config=None):
     """Build and configure the Flask application (application factory).
 
     Wires up SQLite via Flask-SQLAlchemy, initializes the shared ``db``
@@ -36,6 +36,9 @@ def create_app():
     app.config['SQLALCHEMY_DATABASE_URI'] = 'sqlite:///' + os.path.join(base_dir, 'db', 'bookings.db')
     app.config['SQLALCHEMY_TRACK_MODIFICATIONS'] = False
     app.config['SECRET_KEY'] = 'workshop-secret-key'
+
+    if config:
+        app.config.update(config)
 
     db.init_app(app)
 
