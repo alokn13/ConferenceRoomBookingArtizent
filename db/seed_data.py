@@ -11,6 +11,33 @@ from models import ConferenceRoom, Employee, Booking
 from datetime import datetime, timedelta
 
 def seed():
+    """Reset the database and populate it with sample workshop data.
+
+    Builds an app via :func:`create_app`, then inside its context **drops all
+    tables**, recreates them, and inserts a fixed sample set: 5 conference
+    rooms, 10 employees, and 20 scheduled bookings spread across rooms and
+    days. Progress is printed to stdout on completion.
+
+    Warning:
+        Destructive. ``db.drop_all()`` deletes all existing data before
+        reseeding — never run this against a database whose contents you want to
+        keep.
+
+    Returns:
+        None: The function performs its work as a side effect (writes to the
+        SQLite database and prints a summary line).
+
+    Examples:
+        Run from the project root as a script::
+
+            $ python db/seed_data.py
+            ✓ Seeded 5 rooms, 10 employees, 20 bookings
+
+        Or call it programmatically (e.g. from a test fixture)::
+
+            >>> from db.seed_data import seed
+            >>> seed()  # doctest: +SKIP
+    """
     app = create_app()
     with app.app_context():
         db.drop_all()
